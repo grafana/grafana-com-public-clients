@@ -6435,26 +6435,6 @@
             "type": "number",
             "title": "id"
           },
-          "periodStart": {
-            "type": "string",
-            "title": "periodStart"
-          },
-          "periodEnd": {
-            "type": "string",
-            "title": "periodEnd"
-          },
-          "notes": {
-            "type": "string",
-            "title": "notes"
-          },
-          "description": {
-            "type": "string",
-            "title": "description"
-          },
-          "overage": {
-            "type": "number",
-            "title": "overage"
-          },
           "dimensionId": {
             "enum": [
               "agent-generations",
@@ -6492,6 +6472,26 @@
             ],
             "type": "string",
             "title": "dimensionId"
+          },
+          "periodStart": {
+            "type": "string",
+            "title": "periodStart"
+          },
+          "periodEnd": {
+            "type": "string",
+            "title": "periodEnd"
+          },
+          "notes": {
+            "type": "string",
+            "title": "notes"
+          },
+          "description": {
+            "type": "string",
+            "title": "description"
+          },
+          "overage": {
+            "type": "number",
+            "title": "overage"
           },
           "orgRates": {
             "title": "orgRates"
