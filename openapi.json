@@ -9572,9 +9572,14 @@
               "sortOrder": {
                 "type": "number",
                 "title": "sortOrder"
+              },
+              "acceptingNewStacks": {
+                "type": "boolean",
+                "title": "acceptingNewStacks"
               }
             },
             "required": [
+              "acceptingNewStacks",
               "createdAt",
               "description",
               "id",
@@ -11061,9 +11066,14 @@
               "sortOrder": {
                 "type": "number",
                 "title": "sortOrder"
+              },
+              "acceptingNewStacks": {
+                "type": "boolean",
+                "title": "acceptingNewStacks"
               }
             },
             "required": [
+              "acceptingNewStacks",
               "agentO11YUrl",
               "agmClusterId",
               "agmClusterName",
@@ -13211,6 +13221,10 @@
       "StackRegionV1": {
         "additionalProperties": false,
         "properties": {
+          "acceptingNewStacks": {
+            "description": "whether new stacks can be created in the region",
+            "type": "boolean"
+          },
           "description": {
             "nullable": true,
             "type": "string"
@@ -13250,7 +13264,8 @@
           "description",
           "provider",
           "publicName",
-          "visibility"
+          "visibility",
+          "acceptingNewStacks"
         ],
         "type": "object"
       },
