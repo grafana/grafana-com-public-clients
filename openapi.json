@@ -7307,6 +7307,8 @@
             "title": "regionAssistantUrl"
           },
           "regionSigilUrl": {
+            "description": "Deprecated: use `regionAgentO11YUrl`, which holds the same URL. `regionSigilUrl` will be removed from this API.",
+            "deprecated": true,
             "type": "string",
             "title": "regionSigilUrl"
           },
