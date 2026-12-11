@@ -3380,6 +3380,14 @@
               }
             },
             "required": false
+          },
+          {
+            "in": "query",
+            "name": "stackType",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
           }
         ],
         "x-auth-required": true,
@@ -3395,7 +3403,7 @@
                       "type": "array",
                       "title": "items",
                       "items": {
-                        "$ref": "#/components/schemas/FormattedApiStackRegion"
+                        "$ref": "#/components/schemas/FormattedApiPublicStackRegion"
                       }
                     },
                     "orderBy": {
@@ -3502,6 +3510,14 @@
               "type": "string"
             },
             "required": false
+          },
+          {
+            "in": "query",
+            "name": "stackType",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
           }
         ],
         "responses": {
@@ -3510,7 +3526,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FormattedApiStackRegion"
+                  "$ref": "#/components/schemas/FormattedApiPublicStackRegion"
                 }
               }
             }
@@ -6435,26 +6451,6 @@
             "type": "number",
             "title": "id"
           },
-          "periodStart": {
-            "type": "string",
-            "title": "periodStart"
-          },
-          "periodEnd": {
-            "type": "string",
-            "title": "periodEnd"
-          },
-          "notes": {
-            "type": "string",
-            "title": "notes"
-          },
-          "description": {
-            "type": "string",
-            "title": "description"
-          },
-          "overage": {
-            "type": "number",
-            "title": "overage"
-          },
           "dimensionId": {
             "enum": [
               "agent-generations",
@@ -6492,6 +6488,26 @@
             ],
             "type": "string",
             "title": "dimensionId"
+          },
+          "periodStart": {
+            "type": "string",
+            "title": "periodStart"
+          },
+          "periodEnd": {
+            "type": "string",
+            "title": "periodEnd"
+          },
+          "notes": {
+            "type": "string",
+            "title": "notes"
+          },
+          "description": {
+            "type": "string",
+            "title": "description"
+          },
+          "overage": {
+            "type": "number",
+            "title": "overage"
           },
           "orgRates": {
             "title": "orgRates"
@@ -7306,10 +7322,6 @@
             "type": "string",
             "title": "regionAssistantUrl"
           },
-          "regionSigilUrl": {
-            "type": "string",
-            "title": "regionSigilUrl"
-          },
           "regionAgentO11YUrl": {
             "type": "string",
             "title": "regionAgentO11YUrl"
@@ -7442,7 +7454,6 @@
           "regionLLMGatewayUrl",
           "regionMachineLearningApiUrl",
           "regionPublicName",
-          "regionSigilUrl",
           "regionSlug",
           "regionStackStateServiceUrl",
           "regionSyntheticMonitoringApiUrl",
@@ -9516,1630 +9527,79 @@
           "versionStatus"
         ]
       },
-      "FormattedApiStackRegion": {
-        "anyOf": [
-          {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "number",
-                "title": "id"
-              },
-              "status": {
-                "type": "string",
-                "title": "status"
-              },
-              "visibility": {
-                "type": "string",
-                "title": "visibility"
-              },
-              "slug": {
-                "type": "string",
-                "title": "slug"
-              },
-              "name": {
-                "type": "string",
-                "title": "name"
-              },
-              "publicName": {
-                "type": "string",
-                "title": "publicName"
-              },
-              "description": {
-                "type": "string",
-                "title": "description"
-              },
-              "provider": {
-                "enum": [
-                  "aws",
-                  "azure",
-                  "fedramp-palantir",
-                  "gcp",
-                  "metal"
-                ],
-                "type": "string",
-                "title": "provider"
-              },
-              "createdAt": {
-                "type": "string",
-                "title": "createdAt"
-              },
-              "updatedAt": {
-                "type": "string",
-                "title": "updatedAt",
-                "nullable": true
-              },
-              "sortOrder": {
-                "type": "number",
-                "title": "sortOrder"
-              }
-            },
-            "required": [
-              "createdAt",
-              "description",
-              "id",
-              "name",
-              "provider",
-              "publicName",
-              "slug",
-              "sortOrder",
-              "status",
-              "updatedAt",
-              "visibility"
-            ]
+      "FormattedApiPublicStackRegion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "title": "id"
           },
-          {
-            "type": "object",
-            "properties": {
-              "stackStateServiceUrl": {
-                "type": "string",
-                "title": "stackStateServiceUrl"
-              },
-              "syntheticMonitoringApiUrl": {
-                "type": "string",
-                "title": "syntheticMonitoringApiUrl"
-              },
-              "insightsApiUrl": {
-                "type": "string",
-                "title": "insightsApiUrl"
-              },
-              "integrationsApiUrl": {
-                "type": "string",
-                "title": "integrationsApiUrl"
-              },
-              "hostedExportersApiUrl": {
-                "type": "string",
-                "title": "hostedExportersApiUrl"
-              },
-              "machineLearningApiUrl": {
-                "type": "string",
-                "title": "machineLearningApiUrl"
-              },
-              "llmGatewayUrl": {
-                "type": "string",
-                "title": "llmGatewayUrl"
-              },
-              "assistantUrl": {
-                "type": "string",
-                "title": "assistantUrl"
-              },
-              "sigilUrl": {
-                "type": "string",
-                "title": "sigilUrl"
-              },
-              "agentO11YUrl": {
-                "type": "string",
-                "title": "agentO11YUrl"
-              },
-              "workflowEngineUrl": {
-                "type": "string",
-                "title": "workflowEngineUrl"
-              },
-              "mobileGatewayUrl": {
-                "type": "string",
-                "title": "mobileGatewayUrl"
-              },
-              "slackServiceUrl": {
-                "type": "string",
-                "title": "slackServiceUrl"
-              },
-              "sensitiveDataUrl": {
-                "type": "string",
-                "title": "sensitiveDataUrl"
-              },
-              "incidentApiUrl": {
-                "type": "string",
-                "title": "incidentApiUrl"
-              },
-              "oncallApiUrl": {
-                "type": "string",
-                "title": "oncallApiUrl"
-              },
-              "faroEndpointUrl": {
-                "type": "string",
-                "title": "faroEndpointUrl"
-              },
-              "pdcClusterSlug": {
-                "type": "string",
-                "title": "pdcClusterSlug"
-              },
-              "pdcHostname": {
-                "type": "string",
-                "title": "pdcHostname"
-              },
-              "pdcPrivateConnectivityInfo": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "privateDNS": {
-                        "type": "string",
-                        "title": "privateDNS"
-                      },
-                      "serviceName": {
-                        "type": "string",
-                        "title": "serviceName"
-                      },
-                      "regions": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        },
-                        "title": "regions"
-                      },
-                      "endpointName": {
-                        "type": "string",
-                        "title": "endpointName"
-                      },
-                      "serviceId": {
-                        "type": "string",
-                        "title": "serviceId"
-                      },
-                      "availabilityZones": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        },
-                        "title": "availabilityZones"
-                      },
-                      "availabilityZoneIds": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        },
-                        "title": "availabilityZoneIds"
-                      }
-                    },
-                    "required": [
-                      "privateDNS",
-                      "serviceName"
-                    ],
-                    "nullable": true
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "serviceAttachment": {
-                        "type": "string",
-                        "title": "serviceAttachment"
-                      },
-                      "domainNames": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        },
-                        "title": "domainNames"
-                      },
-                      "endpointName": {
-                        "type": "string",
-                        "title": "endpointName"
-                      }
-                    },
-                    "required": [
-                      "domainNames",
-                      "endpointName",
-                      "serviceAttachment"
-                    ],
-                    "nullable": true
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "alias": {
-                        "type": "string",
-                        "title": "alias"
-                      },
-                      "endpointName": {
-                        "type": "string",
-                        "title": "endpointName"
-                      }
-                    },
-                    "required": [
-                      "alias"
-                    ],
-                    "nullable": true
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "api": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "privateDNS": {
-                                "type": "string",
-                                "title": "privateDNS"
-                              },
-                              "serviceName": {
-                                "type": "string",
-                                "title": "serviceName"
-                              },
-                              "regions": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "regions"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              },
-                              "serviceId": {
-                                "type": "string",
-                                "title": "serviceId"
-                              },
-                              "availabilityZones": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZones"
-                              },
-                              "availabilityZoneIds": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZoneIds"
-                              }
-                            },
-                            "required": [
-                              "privateDNS",
-                              "serviceName"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "serviceAttachment": {
-                                "type": "string",
-                                "title": "serviceAttachment"
-                              },
-                              "domainNames": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "domainNames"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "domainNames",
-                              "endpointName",
-                              "serviceAttachment"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "alias": {
-                                "type": "string",
-                                "title": "alias"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "alias"
-                            ]
-                          }
-                        ],
-                        "title": "api"
-                      },
-                      "gateway": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "privateDNS": {
-                                "type": "string",
-                                "title": "privateDNS"
-                              },
-                              "serviceName": {
-                                "type": "string",
-                                "title": "serviceName"
-                              },
-                              "regions": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "regions"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              },
-                              "serviceId": {
-                                "type": "string",
-                                "title": "serviceId"
-                              },
-                              "availabilityZones": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZones"
-                              },
-                              "availabilityZoneIds": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZoneIds"
-                              }
-                            },
-                            "required": [
-                              "privateDNS",
-                              "serviceName"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "serviceAttachment": {
-                                "type": "string",
-                                "title": "serviceAttachment"
-                              },
-                              "domainNames": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "domainNames"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "domainNames",
-                              "endpointName",
-                              "serviceAttachment"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "alias": {
-                                "type": "string",
-                                "title": "alias"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "alias"
-                            ]
-                          }
-                        ],
-                        "title": "gateway"
-                      }
-                    },
-                    "required": [
-                      "api",
-                      "gateway"
-                    ],
-                    "nullable": true
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "mimir": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "privateDNS": {
-                                "type": "string",
-                                "title": "privateDNS"
-                              },
-                              "serviceName": {
-                                "type": "string",
-                                "title": "serviceName"
-                              },
-                              "regions": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "regions"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              },
-                              "serviceId": {
-                                "type": "string",
-                                "title": "serviceId"
-                              },
-                              "availabilityZones": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZones"
-                              },
-                              "availabilityZoneIds": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZoneIds"
-                              }
-                            },
-                            "required": [
-                              "privateDNS",
-                              "serviceName"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "serviceAttachment": {
-                                "type": "string",
-                                "title": "serviceAttachment"
-                              },
-                              "domainNames": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "domainNames"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "domainNames",
-                              "endpointName",
-                              "serviceAttachment"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "alias": {
-                                "type": "string",
-                                "title": "alias"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "alias"
-                            ]
-                          }
-                        ],
-                        "title": "mimir"
-                      },
-                      "graphite": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "privateDNS": {
-                                "type": "string",
-                                "title": "privateDNS"
-                              },
-                              "serviceName": {
-                                "type": "string",
-                                "title": "serviceName"
-                              },
-                              "regions": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "regions"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              },
-                              "serviceId": {
-                                "type": "string",
-                                "title": "serviceId"
-                              },
-                              "availabilityZones": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZones"
-                              },
-                              "availabilityZoneIds": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZoneIds"
-                              }
-                            },
-                            "required": [
-                              "privateDNS",
-                              "serviceName"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "serviceAttachment": {
-                                "type": "string",
-                                "title": "serviceAttachment"
-                              },
-                              "domainNames": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "domainNames"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "domainNames",
-                              "endpointName",
-                              "serviceAttachment"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "alias": {
-                                "type": "string",
-                                "title": "alias"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "alias"
-                            ]
-                          }
-                        ],
-                        "title": "graphite"
-                      },
-                      "otlp": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "privateDNS": {
-                                "type": "string",
-                                "title": "privateDNS"
-                              },
-                              "serviceName": {
-                                "type": "string",
-                                "title": "serviceName"
-                              },
-                              "regions": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "regions"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              },
-                              "serviceId": {
-                                "type": "string",
-                                "title": "serviceId"
-                              },
-                              "availabilityZones": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZones"
-                              },
-                              "availabilityZoneIds": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZoneIds"
-                              }
-                            },
-                            "required": [
-                              "privateDNS",
-                              "serviceName"
-                            ],
-                            "nullable": true
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "serviceAttachment": {
-                                "type": "string",
-                                "title": "serviceAttachment"
-                              },
-                              "domainNames": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "domainNames"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "domainNames",
-                              "endpointName",
-                              "serviceAttachment"
-                            ],
-                            "nullable": true
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "alias": {
-                                "type": "string",
-                                "title": "alias"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "alias"
-                            ],
-                            "nullable": true
-                          }
-                        ],
-                        "title": "otlp"
-                      }
-                    },
-                    "required": [
-                      "mimir"
-                    ],
-                    "nullable": true
-                  }
-                ],
-                "title": "pdcPrivateConnectivityInfo"
-              },
-              "otlpHttpUrl": {
-                "type": "string",
-                "title": "otlpHttpUrl",
-                "nullable": true
-              },
-              "otlpPrivateConnectivityInfo": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "properties": {
-                      "privateDNS": {
-                        "type": "string",
-                        "title": "privateDNS"
-                      },
-                      "serviceName": {
-                        "type": "string",
-                        "title": "serviceName"
-                      },
-                      "regions": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        },
-                        "title": "regions"
-                      },
-                      "endpointName": {
-                        "type": "string",
-                        "title": "endpointName"
-                      },
-                      "serviceId": {
-                        "type": "string",
-                        "title": "serviceId"
-                      },
-                      "availabilityZones": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        },
-                        "title": "availabilityZones"
-                      },
-                      "availabilityZoneIds": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        },
-                        "title": "availabilityZoneIds"
-                      }
-                    },
-                    "required": [
-                      "privateDNS",
-                      "serviceName"
-                    ],
-                    "nullable": true
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "serviceAttachment": {
-                        "type": "string",
-                        "title": "serviceAttachment"
-                      },
-                      "domainNames": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        },
-                        "title": "domainNames"
-                      },
-                      "endpointName": {
-                        "type": "string",
-                        "title": "endpointName"
-                      }
-                    },
-                    "required": [
-                      "domainNames",
-                      "endpointName",
-                      "serviceAttachment"
-                    ],
-                    "nullable": true
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "alias": {
-                        "type": "string",
-                        "title": "alias"
-                      },
-                      "endpointName": {
-                        "type": "string",
-                        "title": "endpointName"
-                      }
-                    },
-                    "required": [
-                      "alias"
-                    ],
-                    "nullable": true
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "api": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "privateDNS": {
-                                "type": "string",
-                                "title": "privateDNS"
-                              },
-                              "serviceName": {
-                                "type": "string",
-                                "title": "serviceName"
-                              },
-                              "regions": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "regions"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              },
-                              "serviceId": {
-                                "type": "string",
-                                "title": "serviceId"
-                              },
-                              "availabilityZones": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZones"
-                              },
-                              "availabilityZoneIds": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZoneIds"
-                              }
-                            },
-                            "required": [
-                              "privateDNS",
-                              "serviceName"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "serviceAttachment": {
-                                "type": "string",
-                                "title": "serviceAttachment"
-                              },
-                              "domainNames": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "domainNames"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "domainNames",
-                              "endpointName",
-                              "serviceAttachment"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "alias": {
-                                "type": "string",
-                                "title": "alias"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "alias"
-                            ]
-                          }
-                        ],
-                        "title": "api"
-                      },
-                      "gateway": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "privateDNS": {
-                                "type": "string",
-                                "title": "privateDNS"
-                              },
-                              "serviceName": {
-                                "type": "string",
-                                "title": "serviceName"
-                              },
-                              "regions": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "regions"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              },
-                              "serviceId": {
-                                "type": "string",
-                                "title": "serviceId"
-                              },
-                              "availabilityZones": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZones"
-                              },
-                              "availabilityZoneIds": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZoneIds"
-                              }
-                            },
-                            "required": [
-                              "privateDNS",
-                              "serviceName"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "serviceAttachment": {
-                                "type": "string",
-                                "title": "serviceAttachment"
-                              },
-                              "domainNames": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "domainNames"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "domainNames",
-                              "endpointName",
-                              "serviceAttachment"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "alias": {
-                                "type": "string",
-                                "title": "alias"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "alias"
-                            ]
-                          }
-                        ],
-                        "title": "gateway"
-                      }
-                    },
-                    "required": [
-                      "api",
-                      "gateway"
-                    ],
-                    "nullable": true
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "mimir": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "privateDNS": {
-                                "type": "string",
-                                "title": "privateDNS"
-                              },
-                              "serviceName": {
-                                "type": "string",
-                                "title": "serviceName"
-                              },
-                              "regions": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "regions"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              },
-                              "serviceId": {
-                                "type": "string",
-                                "title": "serviceId"
-                              },
-                              "availabilityZones": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZones"
-                              },
-                              "availabilityZoneIds": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZoneIds"
-                              }
-                            },
-                            "required": [
-                              "privateDNS",
-                              "serviceName"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "serviceAttachment": {
-                                "type": "string",
-                                "title": "serviceAttachment"
-                              },
-                              "domainNames": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "domainNames"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "domainNames",
-                              "endpointName",
-                              "serviceAttachment"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "alias": {
-                                "type": "string",
-                                "title": "alias"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "alias"
-                            ]
-                          }
-                        ],
-                        "title": "mimir"
-                      },
-                      "graphite": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "privateDNS": {
-                                "type": "string",
-                                "title": "privateDNS"
-                              },
-                              "serviceName": {
-                                "type": "string",
-                                "title": "serviceName"
-                              },
-                              "regions": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "regions"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              },
-                              "serviceId": {
-                                "type": "string",
-                                "title": "serviceId"
-                              },
-                              "availabilityZones": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZones"
-                              },
-                              "availabilityZoneIds": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZoneIds"
-                              }
-                            },
-                            "required": [
-                              "privateDNS",
-                              "serviceName"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "serviceAttachment": {
-                                "type": "string",
-                                "title": "serviceAttachment"
-                              },
-                              "domainNames": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "domainNames"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "domainNames",
-                              "endpointName",
-                              "serviceAttachment"
-                            ]
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "alias": {
-                                "type": "string",
-                                "title": "alias"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "alias"
-                            ]
-                          }
-                        ],
-                        "title": "graphite"
-                      },
-                      "otlp": {
-                        "anyOf": [
-                          {
-                            "type": "object",
-                            "properties": {
-                              "privateDNS": {
-                                "type": "string",
-                                "title": "privateDNS"
-                              },
-                              "serviceName": {
-                                "type": "string",
-                                "title": "serviceName"
-                              },
-                              "regions": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "regions"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              },
-                              "serviceId": {
-                                "type": "string",
-                                "title": "serviceId"
-                              },
-                              "availabilityZones": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZones"
-                              },
-                              "availabilityZoneIds": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "availabilityZoneIds"
-                              }
-                            },
-                            "required": [
-                              "privateDNS",
-                              "serviceName"
-                            ],
-                            "nullable": true
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "serviceAttachment": {
-                                "type": "string",
-                                "title": "serviceAttachment"
-                              },
-                              "domainNames": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "title": "domainNames"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "domainNames",
-                              "endpointName",
-                              "serviceAttachment"
-                            ],
-                            "nullable": true
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "alias": {
-                                "type": "string",
-                                "title": "alias"
-                              },
-                              "endpointName": {
-                                "type": "string",
-                                "title": "endpointName"
-                              }
-                            },
-                            "required": [
-                              "alias"
-                            ],
-                            "nullable": true
-                          }
-                        ],
-                        "title": "otlp"
-                      }
-                    },
-                    "required": [
-                      "mimir"
-                    ],
-                    "nullable": true
-                  }
-                ],
-                "title": "otlpPrivateConnectivityInfo"
-              },
-              "authApiUrl": {
-                "type": "string",
-                "title": "authApiUrl"
-              },
-              "authApiTokenSet": {
-                "type": "boolean",
-                "title": "authApiTokenSet"
-              },
-              "hgClusterId": {
-                "type": "number",
-                "title": "hgClusterId"
-              },
-              "hgClusterSlug": {
-                "type": "string",
-                "title": "hgClusterSlug"
-              },
-              "hgClusterName": {
-                "type": "string",
-                "title": "hgClusterName"
-              },
-              "hgClusterUrl": {
-                "type": "string",
-                "title": "hgClusterUrl"
-              },
-              "hmPromClusterId": {
-                "type": "number",
-                "title": "hmPromClusterId"
-              },
-              "hmPromClusterSlug": {
-                "type": "string",
-                "title": "hmPromClusterSlug"
-              },
-              "hmPromClusterName": {
-                "type": "string",
-                "title": "hmPromClusterName"
-              },
-              "hmPromClusterUrl": {
-                "type": "string",
-                "title": "hmPromClusterUrl"
-              },
-              "hmGraphiteClusterId": {
-                "type": "number",
-                "title": "hmGraphiteClusterId"
-              },
-              "hmGraphiteClusterSlug": {
-                "type": "string",
-                "title": "hmGraphiteClusterSlug"
-              },
-              "hmGraphiteClusterName": {
-                "type": "string",
-                "title": "hmGraphiteClusterName"
-              },
-              "hmGraphiteClusterUrl": {
-                "type": "string",
-                "title": "hmGraphiteClusterUrl"
-              },
-              "hlClusterId": {
-                "type": "number",
-                "title": "hlClusterId"
-              },
-              "hlClusterSlug": {
-                "type": "string",
-                "title": "hlClusterSlug"
-              },
-              "hlClusterName": {
-                "type": "string",
-                "title": "hlClusterName"
-              },
-              "hlClusterUrl": {
-                "type": "string",
-                "title": "hlClusterUrl"
-              },
-              "amClusterId": {
-                "type": "number",
-                "title": "amClusterId"
-              },
-              "amClusterSlug": {
-                "type": "string",
-                "title": "amClusterSlug"
-              },
-              "amClusterName": {
-                "type": "string",
-                "title": "amClusterName"
-              },
-              "amClusterUrl": {
-                "type": "string",
-                "title": "amClusterUrl"
-              },
-              "htClusterId": {
-                "type": "number",
-                "title": "htClusterId"
-              },
-              "htClusterSlug": {
-                "type": "string",
-                "title": "htClusterSlug"
-              },
-              "htClusterName": {
-                "type": "string",
-                "title": "htClusterName"
-              },
-              "htClusterUrl": {
-                "type": "string",
-                "title": "htClusterUrl"
-              },
-              "hpClusterId": {
-                "type": "number",
-                "title": "hpClusterId"
-              },
-              "hpClusterSlug": {
-                "type": "string",
-                "title": "hpClusterSlug"
-              },
-              "hpClusterName": {
-                "type": "string",
-                "title": "hpClusterName"
-              },
-              "hpClusterUrl": {
-                "type": "string",
-                "title": "hpClusterUrl"
-              },
-              "agmClusterId": {
-                "type": "number",
-                "title": "agmClusterId"
-              },
-              "agmClusterSlug": {
-                "type": "string",
-                "title": "agmClusterSlug"
-              },
-              "agmClusterName": {
-                "type": "string",
-                "title": "agmClusterName"
-              },
-              "agmClusterUrl": {
-                "type": "string",
-                "title": "agmClusterUrl"
-              },
-              "assertsGraphClusterId": {
-                "type": "number",
-                "title": "assertsGraphClusterId"
-              },
-              "assertsGraphClusterSlug": {
-                "type": "string",
-                "title": "assertsGraphClusterSlug"
-              },
-              "assertsGraphClusterName": {
-                "type": "string",
-                "title": "assertsGraphClusterName"
-              },
-              "assertsGraphClusterApiUrl": {
-                "type": "string",
-                "title": "assertsGraphClusterApiUrl",
-                "nullable": true
-              },
-              "providerRegion": {
-                "type": "string",
-                "title": "providerRegion"
-              },
-              "isStub": {
-                "type": "boolean",
-                "title": "isStub"
-              },
-              "geoLocation": {
-                "type": "array",
-                "items": {
-                  "type": "number"
-                },
-                "title": "geoLocation"
-              },
-              "countryCode": {
-                "type": "string",
-                "title": "countryCode"
-              },
-              "complete": {
-                "type": "boolean",
-                "title": "complete"
-              },
-              "readyForStacks": {
-                "type": "boolean",
-                "title": "readyForStacks"
-              },
-              "labels": {
-                "type": "object",
-                "title": "labels"
-              },
-              "id": {
-                "type": "number",
-                "title": "id"
-              },
-              "status": {
-                "type": "string",
-                "title": "status"
-              },
-              "visibility": {
-                "type": "string",
-                "title": "visibility"
-              },
-              "slug": {
-                "type": "string",
-                "title": "slug"
-              },
-              "name": {
-                "type": "string",
-                "title": "name"
-              },
-              "publicName": {
-                "type": "string",
-                "title": "publicName"
-              },
-              "description": {
-                "type": "string",
-                "title": "description"
-              },
-              "provider": {
-                "enum": [
-                  "aws",
-                  "azure",
-                  "fedramp-palantir",
-                  "gcp",
-                  "metal"
-                ],
-                "type": "string",
-                "title": "provider"
-              },
-              "createdAt": {
-                "type": "string",
-                "title": "createdAt"
-              },
-              "updatedAt": {
-                "type": "string",
-                "title": "updatedAt",
-                "nullable": true
-              },
-              "sortOrder": {
-                "type": "number",
-                "title": "sortOrder"
-              }
-            },
-            "required": [
-              "agentO11YUrl",
-              "agmClusterId",
-              "agmClusterName",
-              "agmClusterSlug",
-              "agmClusterUrl",
-              "amClusterId",
-              "amClusterName",
-              "amClusterSlug",
-              "amClusterUrl",
-              "assertsGraphClusterId",
-              "assertsGraphClusterName",
-              "assertsGraphClusterSlug",
-              "assistantUrl",
-              "authApiTokenSet",
-              "authApiUrl",
-              "complete",
-              "createdAt",
-              "description",
-              "faroEndpointUrl",
-              "hgClusterId",
-              "hgClusterName",
-              "hgClusterSlug",
-              "hgClusterUrl",
-              "hlClusterId",
-              "hlClusterName",
-              "hlClusterSlug",
-              "hlClusterUrl",
-              "hmGraphiteClusterId",
-              "hmGraphiteClusterName",
-              "hmGraphiteClusterSlug",
-              "hmGraphiteClusterUrl",
-              "hmPromClusterId",
-              "hmPromClusterName",
-              "hmPromClusterSlug",
-              "hmPromClusterUrl",
-              "hostedExportersApiUrl",
-              "hpClusterId",
-              "hpClusterName",
-              "hpClusterSlug",
-              "hpClusterUrl",
-              "htClusterId",
-              "htClusterName",
-              "htClusterSlug",
-              "htClusterUrl",
-              "id",
-              "incidentApiUrl",
-              "insightsApiUrl",
-              "integrationsApiUrl",
-              "isStub",
-              "llmGatewayUrl",
-              "machineLearningApiUrl",
-              "mobileGatewayUrl",
-              "name",
-              "oncallApiUrl",
-              "otlpHttpUrl",
-              "otlpPrivateConnectivityInfo",
-              "pdcClusterSlug",
-              "pdcHostname",
-              "pdcPrivateConnectivityInfo",
-              "provider",
-              "providerRegion",
-              "publicName",
-              "readyForStacks",
-              "sensitiveDataUrl",
-              "sigilUrl",
-              "slackServiceUrl",
-              "slug",
-              "sortOrder",
-              "stackStateServiceUrl",
-              "status",
-              "syntheticMonitoringApiUrl",
-              "updatedAt",
-              "visibility",
-              "workflowEngineUrl"
-            ]
+          "status": {
+            "type": "string",
+            "title": "status"
+          },
+          "visibility": {
+            "type": "string",
+            "title": "visibility"
+          },
+          "slug": {
+            "type": "string",
+            "title": "slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "name"
+          },
+          "publicName": {
+            "type": "string",
+            "title": "publicName"
+          },
+          "description": {
+            "type": "string",
+            "title": "description"
+          },
+          "provider": {
+            "enum": [
+              "aws",
+              "azure",
+              "fedramp-palantir",
+              "gcp",
+              "metal"
+            ],
+            "type": "string",
+            "title": "provider"
+          },
+          "createdAt": {
+            "type": "string",
+            "title": "createdAt"
+          },
+          "updatedAt": {
+            "type": "string",
+            "title": "updatedAt",
+            "nullable": true
+          },
+          "sortOrder": {
+            "type": "number",
+            "title": "sortOrder"
+          },
+          "acceptingNewStacks": {
+            "type": "boolean",
+            "title": "acceptingNewStacks"
           }
+        },
+        "required": [
+          "acceptingNewStacks",
+          "createdAt",
+          "description",
+          "id",
+          "name",
+          "provider",
+          "publicName",
+          "slug",
+          "sortOrder",
+          "status",
+          "updatedAt",
+          "visibility"
         ]
       },
       "FormattedOrgMembership": {
@@ -13211,6 +11671,10 @@
       "StackRegionV1": {
         "additionalProperties": false,
         "properties": {
+          "acceptingNewStacks": {
+            "description": "whether new stacks can be created in the region",
+            "type": "boolean"
+          },
           "description": {
             "nullable": true,
             "type": "string"
@@ -13250,7 +11714,8 @@
           "description",
           "provider",
           "publicName",
-          "visibility"
+          "visibility",
+          "acceptingNewStacks"
         ],
         "type": "object"
       },
