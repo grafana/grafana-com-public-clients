@@ -7322,12 +7322,6 @@
             "type": "string",
             "title": "regionAssistantUrl"
           },
-          "regionSigilUrl": {
-            "description": "Deprecated: use `regionAgentO11YUrl`, which holds the same URL. `regionSigilUrl` will be removed from this API.",
-            "deprecated": true,
-            "type": "string",
-            "title": "regionSigilUrl"
-          },
           "regionAgentO11YUrl": {
             "type": "string",
             "title": "regionAgentO11YUrl"
@@ -7460,7 +7454,6 @@
           "regionLLMGatewayUrl",
           "regionMachineLearningApiUrl",
           "regionPublicName",
-          "regionSigilUrl",
           "regionSlug",
           "regionStackStateServiceUrl",
           "regionSyntheticMonitoringApiUrl",
