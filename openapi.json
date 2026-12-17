@@ -3626,7 +3626,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccessPolicyListResponse"
+                  "$ref": "#/components/schemas/MarkedAccessPolicyListResponse"
                 }
               }
             }
@@ -10181,6 +10181,81 @@
           "userLastName",
           "userName",
           "userUsername"
+        ]
+      },
+      "MarkedAccessPolicyListResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {},
+              "properties": {
+                "partnerConnection": {
+                  "type": "object",
+                  "properties": {
+                    "partnerDisplayName": {
+                      "type": "string",
+                      "title": "partnerDisplayName"
+                    },
+                    "stackId": {
+                      "type": "number",
+                      "title": "stackId"
+                    },
+                    "stackSlug": {
+                      "type": "string",
+                      "title": "stackSlug",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "partnerDisplayName",
+                    "stackId",
+                    "stackSlug"
+                  ],
+                  "title": "partnerConnection"
+                }
+              }
+            },
+            "title": "items"
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "pagination": {
+                "type": "object",
+                "properties": {
+                  "pageCursor": {
+                    "type": "string",
+                    "title": "pageCursor",
+                    "nullable": true
+                  },
+                  "nextPage": {
+                    "type": "string",
+                    "title": "nextPage",
+                    "nullable": true
+                  },
+                  "pageSize": {
+                    "type": "number",
+                    "title": "pageSize"
+                  }
+                },
+                "required": [
+                  "pageSize"
+                ],
+                "title": "pagination"
+              }
+            },
+            "required": [
+              "pagination"
+            ],
+            "title": "metadata"
+          }
+        },
+        "required": [
+          "items",
+          "metadata"
         ]
       },
       "MarketplaceLicenseRenewalResponse": {
